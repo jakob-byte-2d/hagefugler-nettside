@@ -63,3 +63,9 @@ Hver ny påmelding får en bekreftelse fra post.fuglekort@gmail.com. Det er ett 
 4. **Webhook i Supabase:** Database → Webhooks → ny webhook på tabellen `forhandsbestillinger`, hendelse Insert, HTTP Request, POST til `<adressen>?hemmelig=<koden>`, tidsavbrudd 5000 ms.
 
 Endrer du skriptet senere: Distribuer → Administrer distribusjoner → rediger → Ny versjon. Da beholder du samme adresse.
+
+## Søk og deling
+
+- `favicon.ico`, `icon-192.png` og `apple-touch-icon.png` i roten er laget fra appikonet (`app/icons/icon-512.png`). Google viser favorittikonet ved søkeresultatet.
+- Forsiden har strukturerte data (`WebSite`, navn «Hagefugler») og Open Graph-tagger. Delingsbildet er `assets/deling.jpg` (1200 × 630).
+- `sitemap.xml` og `robots.txt` ligger i roten. Forsiden, vilkårene og personvernerklæringen har `rel="canonical"` til hagefugler.no. `embed.html` har `noindex`.
