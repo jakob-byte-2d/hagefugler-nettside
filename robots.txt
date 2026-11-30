@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /google-apps-script/
+Disallow: /supabase/
+
+Sitemap: https://hagefugler.no/sitemap.xml
