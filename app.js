@@ -1,17 +1,13 @@
-import './hagefugler-box.js?v=9';
+import './hagefugler-box.js?v=10';
 const box=document.querySelector('hagefugler-box');
 const viewer=document.querySelector('#viewer'),order=document.querySelector('#order');
 let cards=[],current=0;
-const editionNames={photos:'Ekte bilder',illustrations:'Illustrasjoner'};
+const editionNames={photos:'Ekte bilder'};
 function showDialog(el){if(!el.open){el.showModal();document.body.classList.add('modal-open')}}
-function showCard(i){if(!cards.length)return;current=(i+cards.length)%cards.length;const c=cards[current];document.querySelector('#large-card').src=c.image;document.querySelector('#large-card').alt=`${c.name} – ${editionNames[box.edition]}`;document.querySelector('#card-counter').textContent=`${c.name} · ${String(current+1).padStart(2,'0')} / ${cards.length} · ${editionNames[box.edition]}`;showDialog(viewer)}
+function showCard(i){if(!cards.length)return;current=(i+cards.length)%cards.length;const c=cards[current];document.querySelector('#large-card').src=c.image;document.querySelector('#large-card').alt=c.name;document.querySelector('#card-counter').textContent=`${c.name} · ${String(current+1).padStart(2,'0')} / ${cards.length}`;showDialog(viewer)}
 box.addEventListener('cards-ready',e=>{cards=e.detail.slice(0,5);const rail=document.querySelector('#card-rail');rail.replaceChildren();cards.forEach((c,i)=>{const b=document.createElement('button');b.className='card-tile';b.setAttribute('aria-label',`Se ${c.name}`);b.innerHTML=`<img src="${c.image}" alt="${c.name}" loading="lazy" width="${c.width}" height="${c.height}"><span class="card-label"><span>${c.name}</span><small>${c.number} ↗</small></span>`;b.addEventListener('click',()=>showCard(i));rail.append(b)});
- const label=editionNames[box.edition];
- document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.edition===box.edition)));
- document.querySelector('#edition-note').textContent=`${label} · 5 fugler fra esken`;
  if(viewer.open)showCard(current);
 });
-document.querySelectorAll('[data-edition]').forEach(b=>b.addEventListener('click',()=>box.setEdition(b.dataset.edition)));
 box.addEventListener('inspect-card',e=>showCard(e.detail.index));
 /* Mobil: esken vet hvor langt ned på siden den står, så hele esken får plass på første skjermbilde */
 function placeBox(){box.style.setProperty('--above',`${Math.round(box.getBoundingClientRect().top+scrollY)}px`)}placeBox();addEventListener('resize',placeBox);
@@ -23,14 +19,14 @@ viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault()
 let tx=null;viewer.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});viewer.addEventListener('touchend',e=>{if(tx!==null&&Math.abs(e.changedTouches[0].clientX-tx)>45)showCard(current+(e.changedTouches[0].clientX<tx?1:-1));tx=null},{passive:true});
 const rail=document.querySelector('#card-rail');for(const [id,dir] of [['scroll-left',-1],['scroll-right',1]])document.getElementById(id).addEventListener('click',()=>rail.scrollBy({left:dir*rail.clientWidth*.75,behavior:'smooth'}));
 document.querySelector('#back-explore').addEventListener('click',()=>{order.close();showCard(current)});
-/* Bestillingen: smakebiter av hver versjon. Trykk åpner den store visningen oppå bestillingen. */
+/* Bestillingen: smakebiter. Trykk åpner den store visningen oppå bestillingen. */
 function openPreview(edition,i){current=i;if(box.edition!==edition)box.setEdition(edition);showCard(i)}
 fetch('assets/cards.json').then(r=>r.json()).then(list=>{
  document.querySelectorAll('[data-preview]').forEach(el=>{const ed=el.dataset.preview,name=editionNames[ed].toLowerCase();
   const thumbs=document.createElement('div');thumbs.className='preview-thumbs';
-  list.slice(0,5).forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Se ${c.name} med ${name}`);
+  list.slice(0,5).forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Se ${c.name}`);
    b.innerHTML=`<img src="assets/thumbs/${c.variants[ed].split('/').pop()}" alt="" loading="lazy" width="180" height="252">`;b.addEventListener('click',()=>openPreview(ed,i));thumbs.append(b)});
-  const link=document.createElement('button');link.type='button';link.className='preview-link';link.innerHTML='Se smakebiter <span aria-hidden="true">↗</span>';link.setAttribute('aria-label',`Se smakebiter med ${name}`);link.addEventListener('click',()=>openPreview(ed,0));
+  const link=document.createElement('button');link.type='button';link.className='preview-link';link.innerHTML='Se smakebiter <span aria-hidden="true">↗</span>';link.setAttribute('aria-label','Se smakebiter');link.addEventListener('click',()=>openPreview(ed,0));
   el.replaceChildren(thumbs,link)})});
 
 /* Bestillingslisten: påmeldingen lagres i Supabase (tabellen i supabase/forhandsbestillinger.sql).
@@ -41,13 +37,13 @@ const form=document.querySelector('#order-form'),formError=document.querySelecto
 const kr=n=>`${n.toLocaleString('nb-NO')} kr`;
 const decks=n=>`${n} kortstokk${n===1?'':'er'}`;
 const delivery=()=>form.elements.levering.value;
-/* Antall av hver versjon. Hver versjon har sitt eget mål på 100 kortstokker. */
+/* Antall kortstokker. Bare ekte bilder (illustrasjonene kan ikke bestilles lenger; kolonnen antall_illustrasjoner får 0). */
 const counts={photos:0,illustrations:0};let touched=false;
 const total=()=>counts.photos+counts.illustrations;
 const rows=[...document.querySelectorAll('.version-row')];
-function chosen(c){const p=[];if(c.photos)p.push(`${c.photos} med ekte bilder`);if(c.illustrations)p.push(`${c.illustrations} med illustrasjoner`);return p.join(' og ')}
+function chosen(c){return decks((c.photos||0)+(c.illustrations||0))}
 function showCounts(){rows.forEach(r=>{const n=counts[r.dataset.version];r.querySelector('output').textContent=n;r.querySelector('[data-step="-1"]').disabled=n===0;r.querySelector('[data-step="1"]').disabled=n===MAX});updateTotal()}
-function startCounts(){counts.photos=box.edition==='illustrations'?0:1;counts.illustrations=box.edition==='illustrations'?1:0;touched=false;showCounts()}
+function startCounts(){counts.photos=1;counts.illustrations=0;touched=false;showCounts()}
 rows.forEach(r=>r.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const k=r.dataset.version;counts[k]=Math.max(0,Math.min(MAX,counts[k]+Number(b.dataset.step)));touched=true;showCounts();if(total())formError.hidden=true})));
 document.querySelectorAll('[data-order]').forEach(b=>b.addEventListener('click',()=>{if(!touched)startCounts()}));
 function updateTotal(){const post=delivery()==='post',n=total();
@@ -63,9 +59,9 @@ const counted=(n,goal)=>n>=goal?`${n} bestilt. Målet er nådd!`:n>=goal/2?`${n}
 function fillBar(bar,n,goal){bar.querySelector('span').style.width=`${Math.min(100,n/goal*100)}%`;bar.setAttribute('aria-valuemax',String(goal));bar.setAttribute('aria-valuenow',String(Math.min(goal,n)))}
 function countRow(name,n,goal){const row=document.createElement('div');row.className='hero-count';
  const label=document.createElement('strong');label.textContent=name;
- const bar=document.createElement('div');bar.className='progress-bar';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label',`Bestilt med ${name.toLowerCase()}`);bar.setAttribute('aria-valuemin','0');bar.append(document.createElement('span'));fillBar(bar,n,goal);
+ const bar=document.createElement('div');bar.className='progress-bar';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label',name);bar.setAttribute('aria-valuemin','0');bar.append(document.createElement('span'));fillBar(bar,n,goal);
  const small=document.createElement('small');small.textContent=counted(n,goal);row.append(label,bar,small);return row}
-const versionCounts=s=>[['Ekte bilder',Number(s.foto)||0,'antall_foto'],['Illustrasjoner',Number(s.illustrasjoner)||0,'antall_illustrasjoner']];
+const versionCounts=s=>[['Bestilt',Number(s.foto)||0,'antall_foto']];
 /* Forsiden: en versjon vises først når den har minst SHOW_FROM bestilte kortstokker */
 function renderHero(s){const box=document.querySelector('#hero-progress'),goal=Number(s.mal)||GOAL;
  const items=versionCounts(s).filter(([,n])=>n>=SHOW_FROM);
@@ -98,7 +94,7 @@ function showError(msg,field){formError.textContent=msg;formError.hidden=false;i
 function clearError(){formError.hidden=true;form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'))}
 form.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')){e.target.removeAttribute('aria-invalid');formError.hidden=true}});
 function showDone(d){const post=d.levering==='post',c={photos:d.antall_foto,illustrations:d.antall_illustrasjoner},n=c.photos+c.illustrations,both=c.photos&&c.illustrations;
- document.querySelector('#done-summary').textContent=`${decks(n)}: ${chosen(c)}, ${post?'sendes i posten':'hentes i Oslo'}. Blir ${both?'begge versjonene trykket':'det trykk'}, er prisen ${kr(n*PRICE+(post?SHIPPING:0))}${post?' med frakt':''}.`;
+ document.querySelector('#done-summary').textContent=`${decks(n)}, ${post?'sendes i posten':'hentes i Oslo'}. Blir ${both?'begge versjonene trykket':'det trykk'}, er prisen ${kr(n*PRICE+(post?SHIPPING:0))}${post?' med frakt':''}.`;
  lastOrder=d;const dp=document.querySelector('#done-progress');dp.hidden=true;dp.replaceChildren();
  document.querySelector('#order-start').hidden=true;const done=document.querySelector('#order-done');done.hidden=false;done.focus();order.scrollTop=0}
 document.querySelector('#order-again').addEventListener('click',()=>{form.reset();startCounts();clearError();document.querySelector('#order-done').hidden=true;document.querySelector('#order-start').hidden=false;form.elements.navn.focus()});

@@ -36,6 +36,12 @@ Domenet ligger på dette repoet, ikke på fuglekort-repoet: får et prosjektrepo
 
 DNS for hagefugler.no hos registraren: A-poster for `@` til 185.199.108.153, 185.199.109.153, 185.199.110.153 og 185.199.111.153, AAAA-poster til 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153 og 2606:50c0:8003::153, CNAME `www` → `jakob-byte-2d.github.io.`, og TXT-posten for verifisering (`_github-pages-challenge-jakob-byte-2d.hagefugler.no`, verdien får du under GitHub → Settings → Pages → Verified domains). Ingen wildcard.
 
+## Smakebitene og bildene
+
+- `assets/001_Kjottmeis-photos.webp` m.fl. (751 × 1051) er BoardGamesMaker-filene fra Fuglekort-builder (`ut/bgm/*.png`, 822 × 1122) beskåret 35 px på hver side. Småbildene i `assets/thumbs/` er de samme skalert til 180 × 252. `assets/bildekreditering.webp` er `ut/bgm/000c_Bildekreditering.png` uendret.
+- Sist bygget fra Fuglekort-builder 5b83249 (8. desember 2026). Kommer det nye foto til 001–004 eller 006, bygg dem på nytt og oppdater fotokrediteringen under «Kilder og fotografer» i `index.html`.
+- Hjemmesiden viser bare ekte bilder. Illustrasjonene er fjernet fra hjemmesiden (ikke fra appen i `/app/`).
+
 ## Bestillingslisten
 
 Folk setter seg på listen i bestillingsdialogen på forsiden uten å betale. hagefugler.no og fuglekort.no bruker samme Supabase-prosjekt og samme tabell, så alle påmeldinger havner i én liste og telleren er felles. SQL-fila trenger ikke kjøres på nytt for hagefugler.no. Pris, frakt og mål står øverst i den nye delen av `app.js` (`PRICE`, `SHIPPING`, `GOAL`, `MAX`) og i vilkårene og SQL-fila (visningen `vipps_krav`). Endrer du dem, endrer du alle tre stedene.
@@ -47,7 +53,7 @@ Tellerne vises på forsiden, i bestillingsdialogen og på takkeskjermen, men bar
 - **Oppsett:** Supabase → SQL Editor → lim inn `supabase/forhandsbestillinger.sql` → Run. Må gjøres før endringen publiseres, ellers virker ikke skjemaet. Fila kan kjøres på nytt, og flytter påmeldinger fra den første versjonen (ett antall og én versjon) over til antall per versjon.
 - **Se lista:** Supabase → Table Editor → `vipps_krav`. Viser navn, mobil, antall av hver versjon, levering, `mangler_adresse`, beløp per versjon (antall × 199 kr), frakt (69 kr ved post), `belop_begge` og adresse.
 - **Adresser ved trykk:** de med `mangler_adresse` = true skal ha kortene i posten, men har ikke gitt adresse. Spør dem på e-post sammen med beskjeden om trykk, og legg adressen inn i tabellen `forhandsbestillinger`.
-- **Mål:** 100 kortstokker per versjon. Én påmelding kan ha begge versjonene, opptil 20 av hver.
+- **Mål:** 100 kortstokker. Fra 8. desember 2026 kan bare versjonen med ekte bilder bestilles (opptil 20 per påmelding); skjemaet sender alltid `antall_illustrasjoner` = 0. Kolonnen og påmeldinger fra før med illustrasjoner står urørt i tabellen.
 - **Vipps-krav:** send betalingsforespørsel fra Vipps' bedriftsportal til mobilnummeret. Blir begge versjonene trykket, bruk `belop_begge`. Blir bare én trykket, bruk beløpet for den versjonen + `frakt`.
 - **Status:** endre `status` i tabellen `forhandsbestillinger` til `betalt`, `sendt` eller `trukket`. Trukne påmeldinger telles ikke med.
 - **Sletting:** påmeldinger som ikke er trykket etter 12 måneder skal slettes, og alt slettes hvis det ikke blir trykk. SQL-en står nederst i fila.
