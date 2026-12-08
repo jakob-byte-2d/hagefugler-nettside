@@ -15,6 +15,8 @@ Kopiert fra repoet fuglekort_nettside (fuglekort.no) 13. november 2026, med navn
 | `supabase/forhandsbestillinger.sql` | Tabellen, tilgangsreglene, telleren og Vipps-lista for bestillingslisten. Kjøres i Supabase-prosjektet til appen. |
 | `/.well-known/assetlinks.json` | Kobler domenet til Android-appen. Har SHA-256 for opplastingsnøkkelen fra PWABuilder og de tre fra Play Console → Appsignering → «Kopier alle sertifikatfingeravtrykk» (appsigneringsnøklene til Google). Mangler Googles nøkkel, viser appen en adresselinje øverst. Bare gyldige fingeravtrykk i lista. |
 | `side.css` | Stilen til personvernerklæringen og vilkårene, i samme stil som hjemmesiden (bare systemfonter) |
+| `CLAUDE.md` | Overblikk og faste regler for Claude, så en ny tråd kan fortsette arbeidet. |
+| `verktoy/` | `bygg_smakebiter.py` (smakebiter og bildekreditering fra Fuglekort-builder) og `lag_delingsbilde.py` + `deling.html` (delingsbildet). |
 | `CNAME` | `hagefugler.no` |
 | `.nojekyll` | Uten den publiserer ikke Pages mappen `.well-known` |
 
