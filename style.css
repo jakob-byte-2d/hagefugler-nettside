@@ -61,3 +61,5 @@
 .preview-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 .preview-link{flex:none;background:none;border:0;border-bottom:1px solid #a9b2a7;padding:0 0 4px;color:var(--ink);font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
 .preview-link span{padding-left:6px}
+
+.text-link+.more-sub{margin-top:34px}
