@@ -53,8 +53,8 @@ function lagEpost(r) {
   const hvis = foto && teg ? 'Hvis begge versjonene blir trykket.' : 'Hvis kortene blir trykket.';
   const videre = [
     'Du betaler ingenting nå.',
-    `Hver versjon har sitt eget mål. Når en versjon har ${MAL} bestilte kortstokker, vurderer vi å trykke den.`,
-    `Blir det trykk, får du en betalingsforespørsel i Vipps på ${mobil(r.mobil)} for det som trykkes. Du er ikke bundet før du har betalt.`,
+    `Når ${MAL} kortstokker er bestilt, vurderer vi å trykke dem.`,
+    `Blir det trykk, får du en betalingsforespørsel i Vipps på ${mobil(r.mobil)}. Du er ikke bundet før du har betalt.`,
     `${MAL} bestillinger er ingen garanti for at kortene blir trykket. Blir det ikke trykk, får du beskjed.`,
   ];
 

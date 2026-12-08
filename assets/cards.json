@@ -4,8 +4,7 @@
     "number": "001",
     "image": "assets/001_Kjottmeis-photos.webp",
     "variants": {
-      "photos": "assets/001_Kjottmeis-photos.webp",
-      "illustrations": "assets/001_Kjottmeis-illustrations.webp"
+      "photos": "assets/001_Kjottmeis-photos.webp"
     },
     "width": 751,
     "height": 1051
@@ -15,8 +14,7 @@
     "number": "002",
     "image": "assets/002_Blameis-photos.webp",
     "variants": {
-      "photos": "assets/002_Blameis-photos.webp",
-      "illustrations": "assets/002_Blameis-illustrations.webp"
+      "photos": "assets/002_Blameis-photos.webp"
     },
     "width": 751,
     "height": 1051
@@ -26,8 +24,7 @@
     "number": "003",
     "image": "assets/003_Svarttrost-photos.webp",
     "variants": {
-      "photos": "assets/003_Svarttrost-photos.webp",
-      "illustrations": "assets/003_Svarttrost-illustrations.webp"
+      "photos": "assets/003_Svarttrost-photos.webp"
     },
     "width": 751,
     "height": 1051
@@ -37,8 +34,7 @@
     "number": "004",
     "image": "assets/004_Linerle-photos.webp",
     "variants": {
-      "photos": "assets/004_Linerle-photos.webp",
-      "illustrations": "assets/004_Linerle-illustrations.webp"
+      "photos": "assets/004_Linerle-photos.webp"
     },
     "width": 751,
     "height": 1051
@@ -48,8 +44,7 @@
     "number": "006",
     "image": "assets/006_Gronnfink-photos.webp",
     "variants": {
-      "photos": "assets/006_Gronnfink-photos.webp",
-      "illustrations": "assets/006_Gronnfink-illustrations.webp"
+      "photos": "assets/006_Gronnfink-photos.webp"
     },
     "width": 751,
     "height": 1051
