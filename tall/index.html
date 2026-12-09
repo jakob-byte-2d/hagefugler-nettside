@@ -9,8 +9,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/side.css">
-<link rel="stylesheet" href="tall.css?v=1">
-<script type="module" src="tall.js?v=1"></script>
+<link rel="stylesheet" href="tall.css?v=2">
+<script type="module" src="tall.js?v=2"></script>
 </head>
 <body>
 <header class="topp"><a class="wordmark" href="/" aria-label="hagefugler.no, forsiden">hagefugler<span class="brand-dot">.no</span></a><button class="til-appen" id="logg-ut" type="button" hidden>Logg ut</button></header>
@@ -46,7 +46,26 @@
     <div class="uker" id="t-uker"></div>
 
     <h2>Besøk</h2>
-    <p class="liten">Kommer: besøkstallene fra GoatCounter. Til da: <a href="https://jmyosl.goatcounter.com">jmyosl.goatcounter.com</a>.</p>
+    <p class="liten" id="b-melding">Henter besøkstall …</p>
+    <div id="besok" hidden>
+      <div class="ruter">
+        <div class="rute"><span>I dag</span><strong id="b-idag">–</strong></div>
+        <div class="rute"><span>Siste 7 dager</span><strong id="b-7">–</strong></div>
+        <div class="rute"><span>Siste 30 dager</span><strong id="b-30">–</strong></div>
+        <div class="rute"><span>Åpnet / sendt bestilling</span><strong id="b-bestill">–</strong><small>siste 30 dager</small></div>
+      </div>
+      <h3>Besøkende per dag, siste 30 dager</h3>
+      <div class="dager" id="b-dager"></div>
+      <table class="tabell liten-tabell"><tbody>
+        <tr><td>Trykk på «For iPhone»</td><td id="b-iphone"></td></tr>
+        <tr><td>Trykk på Google Play</td><td id="b-play"></td></tr>
+      </tbody></table>
+      <h3>Mest sett</h3>
+      <table class="tabell liten-tabell"><tbody id="b-sider"></tbody></table>
+      <h3>Kommer fra</h3>
+      <table class="tabell liten-tabell"><tbody id="b-kilder"></tbody></table>
+    </div>
+    <p class="liten"><a href="https://jmyosl.goatcounter.com">Alle besøkstall: GoatCounter</a></p>
 
     <p class="liten"><a href="https://supabase.com/dashboard/project/qfustbltxgbpwsntcrpd/editor">Navn og kontaktinfo: Supabase → vipps_krav</a></p>
   </div>

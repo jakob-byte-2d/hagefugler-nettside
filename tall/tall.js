@@ -26,7 +26,28 @@ async function last(){
   const r=await fetch(`${SUPA.url}/rest/v1/rpc/tall_oversikt`,{method:'POST',headers:{apikey:SUPA.key,Authorization:`Bearer ${o.access_token}`,'Content-Type':'application/json'},body:'{}'}).catch(()=>null);
   if(!r)return visInnlogging('Fikk ikke kontakt. Sjekk nettet og prøv igjen.');
   if(!r.ok){const j=await r.json().catch(()=>({}));localStorage.removeItem(LAGER);return visInnlogging(j.code==='42501'?'Denne brukeren har ikke tilgang.':'Kunne ikke hente tallene. Logg inn på nytt.')}
-  vis(await r.json())}
+  vis(await r.json());lastBesok(o)}
+
+/* Besøkstallene: fra Edge-funksjonen besokstall (supabase/functions/besokstall), som henter dem fra GoatCounter. */
+async function lastBesok(o){
+  const m=$('b-melding');
+  try{
+    const r=await fetch(`${SUPA.url}/functions/v1/besokstall`,{headers:{apikey:SUPA.key,Authorization:`Bearer ${o.access_token}`}});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||`Feil ${r.status}`);
+    visBesok(d);m.hidden=true;$('besok').hidden=false}
+  catch(x){m.hidden=false;m.textContent=`Fikk ikke hentet besøkstallene (${x.message}).`}}
+const rad=(navn,antall)=>{const tr=document.createElement('tr');tr.append(Object.assign(document.createElement('td'),{textContent:navn}),Object.assign(document.createElement('td'),{textContent:antall}));return tr};
+function visBesok(d){
+  const h=d.hendelser||{};
+  $('b-idag').textContent=d.i_dag??0;$('b-7').textContent=d.siste_7??0;$('b-30').textContent=d.siste_30??0;
+  $('b-bestill').textContent=`${h['bestill-apnet']??0} / ${h['bestilling-sendt']??0}`;
+  $('b-iphone').textContent=(h['app-iphone']??0)+(h['app-iphone-apne']??0);$('b-play').textContent=h['app-google-play']??0;
+  const dager=d.dager||[],maks=Math.max(1,...dager.map(x=>x.antall));
+  $('b-dager').replaceChildren(...dager.map(x=>{const i=document.createElement('i');i.style.height=`${x.antall/maks*100}%`;i.title=`${x.dag}: ${x.antall}`;return i}));
+  const navn={'/':'Forsiden','/vilkar/':'Vilkår','/personvern/':'Personvern'};
+  $('b-sider').replaceChildren(...(d.sider||[]).map(x=>rad(navn[x.sti]||x.sti,x.antall)));
+  $('b-kilder').replaceChildren(...(d.kilder||[]).map(x=>rad(x.navn,x.antall)))}
 
 function vis(d){
   const t=d.oversikt||{};
