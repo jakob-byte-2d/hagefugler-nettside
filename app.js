@@ -106,7 +106,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();clearError();
  const bad=validate(form);if(bad){showError(bad[1],bad[0]);return}
  submit.disabled=true;submit.firstChild.textContent='Sender … ';
  try{const r=await supa('/rest/v1/forhandsbestillinger?columns=navn,epost,mobil,antall_foto,antall_illustrasjoner,levering,samtykke',d,{Prefer:'return=minimal'});
-  if(r.ok){showDone(d);loadProgress();return}
+  if(r.ok){showDone(d);loadProgress();window.goatcounter?.count?.({path:'bestilling-sendt',title:'Bestilling sendt',event:true});return}
   let j={};try{j=await r.json()}catch(x){}
   if(r.status===409||j.code==='23505')showError(`Denne e-postadressen står allerede på listen. Vil du endre noe, skriv til ${CONTACT}.`,'epost');
   else if(j.code==='P0001'&&j.message)showError(j.message);

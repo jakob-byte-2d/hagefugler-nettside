@@ -169,6 +169,47 @@ order by opprettet;
 
 revoke all on public.vipps_krav from anon, authenticated;
 
+-- Oversikt (desember 2026): kort oppsummering av lista. Åpne i Table Editor → oversikt og oversikt_per_uke.
+-- Ingen navn eller kontaktinfo, bare tall. Kan heller ikke leses fra nettsiden.
+drop view if exists public.oversikt;
+create view public.oversikt
+with (security_invoker = true)
+as
+select
+  count(*)                                                                       as pameldinger,
+  coalesce(sum(antall_foto + antall_illustrasjoner), 0)                          as kortstokker,
+  coalesce(sum(antall_foto), 0)                                                  as foto,
+  coalesce(sum(antall_illustrasjoner), 0)                                        as illustrasjoner,
+  100 - coalesce(sum(antall_foto), 0)                                            as igjen_til_100_foto,
+  count(*) filter (where opprettet > now() - interval '7 days')                  as nye_siste_7_dager,
+  coalesce(sum(antall_foto + antall_illustrasjoner)
+           filter (where opprettet > now() - interval '7 days'), 0)              as kortstokker_siste_7_dager,
+  count(*) filter (where levering = 'post')                                      as post,
+  count(*) filter (where levering = 'hent')                                      as hente_selv,
+  count(*) filter (where levering = 'post' and adresse is null)                  as mangler_adresse,
+  count(*) filter (where status = 'betalt')                                      as betalt,
+  count(*) filter (where status = 'sendt')                                       as sendt,
+  coalesce(sum((antall_foto + antall_illustrasjoner) * 199
+               + case levering when 'post' then 69 else 0 end), 0)               as belop_totalt,
+  max(opprettet) at time zone 'Europe/Oslo'                                      as siste_pamelding
+from public.forhandsbestillinger
+where status <> 'trukket';
+
+drop view if exists public.oversikt_per_uke;
+create view public.oversikt_per_uke
+with (security_invoker = true)
+as
+select
+  to_char(date_trunc('week', opprettet at time zone 'Europe/Oslo'), 'IYYY "uke" IW') as uke,
+  count(*)                                                                         as pameldinger,
+  sum(antall_foto + antall_illustrasjoner)                                         as kortstokker
+from public.forhandsbestillinger
+where status <> 'trukket'
+group by 1
+order by 1 desc;
+
+revoke all on public.oversikt, public.oversikt_per_uke from anon, authenticated;
+
 -- Nyttig senere (kjør selv ved behov):
 --   Sett status etter betaling:  update forhandsbestillinger set status = 'betalt' where mobil = '91234567';
 --   Slett gamle påmeldinger:     delete from forhandsbestillinger where status = 'venter' and opprettet < now() - interval '12 months';
