@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tall – Hagefugler</title>
+<meta name="theme-color" content="#f6f3e9">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/side.css">
+<link rel="stylesheet" href="tall.css?v=1">
+<script type="module" src="tall.js?v=1"></script>
+</head>
+<body>
+<header class="topp"><a class="wordmark" href="/" aria-label="hagefugler.no, forsiden">hagefugler<span class="brand-dot">.no</span></a><button class="til-appen" id="logg-ut" type="button" hidden>Logg ut</button></header>
+<main>
+  <h1>Tall</h1>
+  <p class="liten" id="hentet">Bare for Jakob.</p>
+
+  <form id="logg-inn" class="logg-inn" hidden>
+    <label>E-post<input name="epost" type="email" autocomplete="username" value="post.fuglekort@gmail.com" required></label>
+    <label>Passord<input name="passord" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Logg inn</button>
+    <p class="feil" id="feil" role="alert" hidden></p>
+  </form>
+
+  <div id="tall" hidden>
+    <h2>Bestillinger</h2>
+    <div class="ruter">
+      <div class="rute stor"><span>Kortstokker bestilt</span><strong id="t-kortstokker">–</strong><small id="t-igjen"></small><div class="linje"><i id="t-linje"></i></div></div>
+      <div class="rute"><span>Påmeldinger</span><strong id="t-pameldinger">–</strong></div>
+      <div class="rute"><span>Nye siste 7 dager</span><strong id="t-nye">–</strong><small id="t-nye-kortstokker"></small></div>
+      <div class="rute"><span>Beløp totalt</span><strong id="t-belop">–</strong></div>
+      <div class="rute"><span>Siste påmelding</span><strong id="t-siste" class="mindre">–</strong></div>
+    </div>
+    <table class="tabell liten-tabell"><tbody>
+      <tr><td>Send i posten</td><td id="t-post"></td></tr>
+      <tr><td>Hent selv</td><td id="t-hent"></td></tr>
+      <tr><td>Mangler adresse</td><td id="t-adresse"></td></tr>
+      <tr><td>Foto / illustrasjoner</td><td id="t-versjoner"></td></tr>
+      <tr><td>Betalt / sendt</td><td id="t-status"></td></tr>
+    </tbody></table>
+
+    <h3>Kortstokker per uke</h3>
+    <div class="uker" id="t-uker"></div>
+
+    <h2>Besøk</h2>
+    <p class="liten">Kommer: besøkstallene fra GoatCounter. Til da: <a href="https://jmyosl.goatcounter.com">jmyosl.goatcounter.com</a>.</p>
+
+    <p class="liten"><a href="https://supabase.com/dashboard/project/qfustbltxgbpwsntcrpd/editor">Navn og kontaktinfo: Supabase → vipps_krav</a></p>
+  </div>
+</main>
+</body>
+</html>
