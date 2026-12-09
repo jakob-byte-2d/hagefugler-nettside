@@ -27,7 +27,7 @@ Nettstedet **https://hagefugler.no** for kortstokken og appen Hagefugler (Jakob 
 - `vilkar/`, `personvern/` (stil i `side.css`), `embed.html` (bare esken, `noindex`).
 - `google-apps-script/bekreftelse.gs`: kopi av bekreftelses-e-posten. Den ekte ligger i Apps Script på post.fuglekort@gmail.com med en hemmelig kode som ikke er i repoet. Etter endring her må Jakob lime den inn og lage ny versjon selv.
 - `supabase/forhandsbestillinger.sql`: bestillingslisten. Supabase-prosjektet heter **Fuglekort** (id `qfustbltxgbpwsntcrpd`). Nettsiden kan bare legge inn påmeldinger og lese telleren (`forhandsbestilling_status`); Jakob ser lista i `vipps_krav`. Ikke endre eller slett påmeldinger uten at han ber om det.
-- Besøkstall: GoatCounter (jmyosl.goatcounter.com) på forsiden, vilkår og personvern. Bestillinger oppsummert i Supabase-visningene `oversikt` og `oversikt_per_uke`. Se README.
+- Besøkstall: GoatCounter (jmyosl.goatcounter.com) på forsiden, vilkår og personvern. Bestillinger oppsummert i Supabase-visningene `oversikt` og `oversikt_per_uke`. Se README. Privat tallside: `tall/` (hagefugler.no/tall/) med `supabase/tall.sql`.
 - Søk: `favicon.ico`, `icon-192.png`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, strukturerte data (`WebSite`, «Hagefugler») og Open Graph i `<head>`. Search Console: domeneeiendommen hagefugler.no er bekreftet.
 
 ## Verktøy (`verktoy/`)

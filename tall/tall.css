@@ -1,0 +1,27 @@
+/* Tallsiden. Bygger på /side.css. */
+[hidden]{display:none!important}
+button.til-appen{font:inherit;font-size:13px;background:transparent;border:1px solid #bac3b4;border-radius:30px;padding:9px 16px;color:var(--ink);cursor:pointer}
+.logg-inn{display:grid;gap:14px;max-width:360px;margin-top:24px}
+.logg-inn label{display:grid;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.logg-inn input{font:16px Arial,Helvetica,sans-serif;color:var(--ink);background:transparent;border:1px solid #bdc6b3;border-radius:26px;padding:12px 18px;text-transform:none;letter-spacing:0}
+.logg-inn input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.logg-inn button{font:inherit;font-size:14px;border:0;border-radius:30px;padding:14px 22px;background:var(--ink);color:#fff;cursor:pointer}
+.logg-inn button:disabled{opacity:.5}
+.feil{border-left:3px solid var(--orange);background:#f1e4d9;color:#83361a;font-size:13px;padding:10px 12px;margin:0}
+.ruter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.rute{background:var(--soft);padding:14px 16px;display:grid;gap:2px;align-content:start}
+.rute.stor{grid-column:1/-1}
+.rute span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rute strong{font:400 38px/1.1 Georgia,'Times New Roman',serif;letter-spacing:-1px}
+.rute.stor strong{font-size:56px}
+.rute strong.mindre{font-size:20px;line-height:1.4;letter-spacing:0}
+.rute small{font-size:13px;color:var(--muted)}
+.linje{height:8px;border-radius:4px;background:#dde2cf;overflow:hidden;margin-top:8px}
+.linje i{display:block;height:100%;width:0;background:var(--orange);border-radius:4px;transition:width .6s}
+.liten-tabell td:last-child{text-align:right;font-weight:600}
+@media (max-width:560px){.liten-tabell tr{display:flex;justify-content:space-between}.liten-tabell td{width:auto!important}.liten-tabell td:first-child{font-weight:400}}
+.uker{display:grid;gap:6px;margin:8px 0 10px}
+.uke{display:grid;grid-template-columns:92px minmax(0,1fr) 32px;gap:10px;align-items:center;font-size:13px}
+.uke b{display:block;height:14px;background:var(--orange);border-radius:2px;min-width:2px}
+.uke em{font-style:normal;text-align:right;font-weight:600}
+@media (min-width:700px){.ruter{grid-template-columns:repeat(4,minmax(0,1fr))}}
