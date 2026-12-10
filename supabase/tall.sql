@@ -5,6 +5,8 @@
 -- Brukeren lages én gang i Supabase: Authentication → Users → Add user → Create new user,
 -- e-post post.fuglekort@gmail.com, et passord, og huk av «Auto Confirm User».
 --
+-- Desember 2026: per_dag (bestillinger per dag siste 31 dager) lagt til for grafen «Besøk og bestillinger per dag».
+--
 -- Gir bare tall (fra visningen oversikt i forhandsbestillinger.sql), aldri navn, e-post eller mobil.
 
 create or replace function public.tall_oversikt()
@@ -26,6 +28,11 @@ begin
   return json_build_object(
     'oversikt', (select row_to_json(o) from public.oversikt o),
     'per_uke',  coalesce((select json_agg(w) from (select * from public.oversikt_per_uke limit 12) w), '[]'::json),
+    'per_dag',  coalesce((select json_agg(x order by x.dag) from (
+                  select (opprettet at time zone 'Europe/Oslo')::date as dag, count(*) as antall
+                    from public.forhandsbestillinger
+                   where status <> 'trukket' and opprettet > now() - interval '31 days'
+                   group by 1) x), '[]'::json),
     'siste',    (select max(opprettet) from public.forhandsbestillinger where status <> 'trukket'),
     'hentet',   now()
   );
