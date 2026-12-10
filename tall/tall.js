@@ -35,24 +35,48 @@ async function lastBesok(o){
     const r=await fetch(`${SUPA.url}/functions/v1/besokstall`,{headers:{apikey:SUPA.key,Authorization:`Bearer ${o.access_token}`}});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.error||`Feil ${r.status}`);
-    visBesok(d);m.hidden=true;$('besok').hidden=false}
+    visBesok(d);m.hidden=true;$('besok').hidden=false;tegnGraf()}
   catch(x){m.hidden=false;m.textContent=`Fikk ikke hentet besøkstallene (${x.message}).`}}
 let bestPerDag={};
 const rad=(navn,antall)=>{const tr=document.createElement('tr');tr.append(Object.assign(document.createElement('td'),{textContent:navn}),Object.assign(document.createElement('td'),{textContent:antall}));return tr};
+/* Grafen: besøk (venstre akse, mørk) og kortstokker bestilt (høyre akse, oransje) per dag, som linjer med punkter og tall. */
+let grafDager=[];
+const fint=m=>{if(m<=4)return 4;const s=10**Math.floor(Math.log10(m/4)),t=[1,2,2.5,5,10].map(f=>f*s).find(f=>f*4>=m);return t*4};
+function tegnGraf(){
+  const el=$('b-dager'),dager=grafDager;if(!el||!dager.length)return;
+  const W=Math.max(300,el.clientWidth),H=230,v=28,h=34,o=24,u=22,bw=W-v-h,bh=H-o-u;
+  const mB=fint(Math.max(...dager.map(x=>x.antall))),mK=fint(Math.max(...dager.map(x=>x.best)));
+  const X=i=>v+(dager.length===1?bw/2:i*bw/(dager.length-1)),YB=n=>o+bh-n/mB*bh,YK=n=>o+bh-n/mK*bh;
+  const dato=s=>new Date(s+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short'});
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('role','img');
+  svg.setAttribute('aria-label','Besøk og kortstokker bestilt per dag, siste 30 dager');
+  const ny=(tag,a,tekst)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(tekst!=null)e.textContent=tekst;svg.append(e);return e};
+  for(let i=0;i<=4;i++){const y=o+bh-i*bh/4;
+    ny('line',{x1:v,x2:W-h,y1:y,y2:y,class:i?'rutenett':'grunn'});
+    ny('text',{x:v-5,y:y+3,'text-anchor':'end',class:'akse-b'},mB*i/4);
+    ny('text',{x:W-h+5,y:y+3,class:'akse-k'},mK*i/4)}
+  ny('text',{x:v,y:H-5,class:'akse-x'},dato(dager[0].dag));
+  ny('text',{x:W-h,y:H-5,'text-anchor':'end',class:'akse-x'},'I dag');
+  const steg=dager.length>1?bw/(dager.length-1):bw;
+  const serie=(Y,felt,kl)=>{let forrige=null;ny('polyline',{points:dager.map((x,i)=>`${X(i)},${Y(x[felt])}`).join(' '),class:`linje-${kl}`});
+    dager.forEach((x,i)=>{const p=ny('circle',{cx:X(i),cy:Y(x[felt]),r:x[felt]?3:1.5,class:`punkt-${kl}`});
+      p.append(Object.assign(document.createElementNS(ns,'title'),{textContent:`${dato(x.dag)}: ${x.antall} besøk, ${x.best} kortstokker`}));
+      const yA=YB(x.antall),yK=YK(x.best),y=Y(x[felt]),under=x.antall&&x.best&&Math.abs(yA-yK)<16&&y>=Math.max(yA,yK)&&!(yA===yK&&kl==='b');
+      let ty=under?y+15:y-7;
+      if(x[felt]&&steg<18&&forrige&&forrige.i===i-1&&Math.abs(forrige.y-ty)<12&&!forrige.hevet){ty=Math.min(forrige.y,ty)-12;forrige={i,y:ty,hevet:true}}
+      else if(x[felt])forrige={i,y:ty,hevet:false};
+      if(x[felt])ny('text',{x:X(i),y:ty,'text-anchor':i===dager.length-1?'end':i===0?'start':'middle',class:`tall-${kl}`},x[felt])})};
+  serie(YB,'antall','b');serie(YK,'best','k');
+  el.replaceChildren(svg)}
+addEventListener('resize',()=>{clearTimeout(tegnGraf.t);tegnGraf.t=setTimeout(tegnGraf,150)});
+
 function visBesok(d){
   const h=d.hendelser||{};
   $('b-idag').textContent=d.i_dag??0;$('b-7').textContent=d.siste_7??0;$('b-30').textContent=d.siste_30??0;
   $('b-bestill').textContent=`${h['bestill-apnet']??0} / ${h['bestilling-sendt']??0}`;
   $('b-iphone').textContent=(h['app-iphone']??0)+(h['app-iphone-apne']??0);$('b-play').textContent=h['app-google-play']??0;
-  const dager=(d.dager||[]).map(x=>({...x,best:bestPerDag[x.dag]??0}));
-  const maks=Math.max(1,...dager.map(x=>Math.max(x.antall,x.best)));
-  const dato=s=>new Date(s+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short'});
-  $('b-dager').replaceChildren(...dager.map(x=>{const g=document.createElement('div');g.title=`${dato(x.dag)}: ${x.antall} besøk, ${x.best} kortstokker`;
-    const s=document.createElement('i'),b=document.createElement('b');s.style.height=`${x.antall/maks*100}%`;b.style.height=`${x.best/maks*100}%`;if(x.best)b.dataset.n=x.best;g.append(s,b);return g}));
-  const ukedag=s=>new Date(s+'T12:00').toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'});
-  $('b-bestilt').replaceChildren(...dager.filter(x=>x.best).reverse().map(x=>rad(ukedag(x.dag),x.best)));
-  $('b-fra').textContent=dager.length?dato(dager[0].dag):'';$('b-til').textContent=dager.length?'I dag':'';
-  $('b-sum').textContent=`${dager.reduce((a,x)=>a+x.antall,0)} besøk og ${dager.reduce((a,x)=>a+x.best,0)} kortstokker bestilt i perioden. Høyeste søyle: ${maks}.`;
+  grafDager=(d.dager||[]).map(x=>({...x,best:bestPerDag[x.dag]??0}));tegnGraf();
   const navn={'/':'Forsiden','/vilkar/':'Vilkår','/personvern/':'Personvern'};
   $('b-sider').replaceChildren(...(d.sider||[]).map(x=>rad(navn[x.sti]||x.sti,x.antall)));
   $('b-kilder').replaceChildren(...(d.kilder||[]).map(x=>rad(x.navn,x.antall)))}
