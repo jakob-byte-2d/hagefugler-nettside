@@ -25,13 +25,15 @@ button.til-appen{font:inherit;font-size:13px;background:transparent;border:1px s
 .uke b{display:block;height:14px;background:var(--orange);border-radius:2px;min-width:2px}
 .uke em{font-style:normal;text-align:right;font-weight:600}
 @media (min-width:700px){.ruter{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.dager{display:flex;align-items:flex-end;gap:3px;height:120px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
+.dager{display:flex;align-items:flex-end;gap:3px;height:120px;margin:22px 0 4px;border-bottom:1px solid var(--line)}
 .dager>div{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;min-width:0}
 .dager i,.dager b{flex:1;border-radius:2px 2px 0 0}
 .dager i{background:var(--ink);min-height:1px}
-.dager b{background:var(--orange)}
+.dager b{background:var(--orange);position:relative}
+.dager b[data-n]::before{content:attr(data-n);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;font:700 11px/1 Arial,Helvetica,sans-serif;color:var(--orange)}
 .forklaring{display:flex;gap:16px;font-size:13px;margin:4px 0 0}
 .forklaring span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .f-besok::before{background:var(--ink)}
 .f-best::before{background:var(--orange)}
 .akse{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:0 0 4px}
+.dager>div:last-child b[data-n]::before{left:auto;right:0;transform:none}

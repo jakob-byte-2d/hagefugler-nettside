@@ -48,7 +48,9 @@ function visBesok(d){
   const maks=Math.max(1,...dager.map(x=>Math.max(x.antall,x.best)));
   const dato=s=>new Date(s+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short'});
   $('b-dager').replaceChildren(...dager.map(x=>{const g=document.createElement('div');g.title=`${dato(x.dag)}: ${x.antall} besøk, ${x.best} kortstokker`;
-    const s=document.createElement('i'),b=document.createElement('b');s.style.height=`${x.antall/maks*100}%`;b.style.height=`${x.best/maks*100}%`;g.append(s,b);return g}));
+    const s=document.createElement('i'),b=document.createElement('b');s.style.height=`${x.antall/maks*100}%`;b.style.height=`${x.best/maks*100}%`;if(x.best)b.dataset.n=x.best;g.append(s,b);return g}));
+  const ukedag=s=>new Date(s+'T12:00').toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'});
+  $('b-bestilt').replaceChildren(...dager.filter(x=>x.best).reverse().map(x=>rad(ukedag(x.dag),x.best)));
   $('b-fra').textContent=dager.length?dato(dager[0].dag):'';$('b-til').textContent=dager.length?'I dag':'';
   $('b-sum').textContent=`${dager.reduce((a,x)=>a+x.antall,0)} besøk og ${dager.reduce((a,x)=>a+x.best,0)} kortstokker bestilt i perioden. Høyeste søyle: ${maks}.`;
   const navn={'/':'Forsiden','/vilkar/':'Vilkår','/personvern/':'Personvern'};
