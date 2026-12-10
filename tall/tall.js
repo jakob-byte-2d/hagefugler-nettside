@@ -35,22 +35,42 @@ async function lastBesok(o){
     const r=await fetch(`${SUPA.url}/functions/v1/besokstall`,{headers:{apikey:SUPA.key,Authorization:`Bearer ${o.access_token}`}});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.error||`Feil ${r.status}`);
-    visBesok(d);m.hidden=true;$('besok').hidden=false}
+    visBesok(d);m.hidden=true;$('besok').hidden=false;tegnGraf()}
   catch(x){m.hidden=false;m.textContent=`Fikk ikke hentet besøkstallene (${x.message}).`}}
 let bestPerDag={};
 const rad=(navn,antall)=>{const tr=document.createElement('tr');tr.append(Object.assign(document.createElement('td'),{textContent:navn}),Object.assign(document.createElement('td'),{textContent:antall}));return tr};
+/* Grafen: besøk (venstre akse, mørk) og kortstokker bestilt (høyre akse, oransje) per dag, to stolper per dag. */
+let grafDager=[];
+const fint=m=>{if(m<=4)return 4;const s=10**Math.floor(Math.log10(m/4)),t=[1,2,2.5,5,10].map(f=>f*s).find(f=>f*4>=m);return t*4};
+function tegnGraf(){
+  const el=$('b-dager'),dager=grafDager;if(!el||!dager.length)return;
+  const W=Math.max(300,el.clientWidth),H=210,v=28,h=28,o=10,u=22,bw=W-v-h,bh=H-o-u;
+  const mB=fint(Math.max(...dager.map(x=>x.antall))),mK=fint(Math.max(...dager.map(x=>x.best)));
+  const n=dager.length,steg=bw/n,sb=Math.max(1.5,steg*0.36),X=i=>v+i*steg+steg/2,H0=o+bh;
+  const dato=s=>new Date(s+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short'});
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('role','img');
+  svg.setAttribute('aria-label','Besøk og kortstokker bestilt per dag, siste 30 dager');
+  const ny=(tag,a,tekst)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(tekst!=null)e.textContent=tekst;svg.append(e);return e};
+  for(let i=0;i<=4;i++){const y=o+bh-i*bh/4;
+    ny('line',{x1:v,x2:W-h,y1:y,y2:y,class:i?'rutenett':'grunn'});
+    ny('text',{x:v-5,y:y+3,'text-anchor':'end',class:'akse-b'},mB*i/4);
+    ny('text',{x:W-h+5,y:y+3,class:'akse-k'},mK*i/4)}
+  ny('text',{x:v,y:H-5,class:'akse-x'},dato(dager[0].dag));
+  ny('text',{x:W-h,y:H-5,'text-anchor':'end',class:'akse-x'},'I dag');
+  const stolpe=(x,y,hoyde,kl,tittel)=>{const r=ny('rect',{x,y,width:sb,height:Math.max(0,hoyde),rx:1,class:`stolpe-${kl}`});
+    r.append(Object.assign(document.createElementNS(ns,'title'),{textContent:tittel}))};
+  dager.forEach((x,i)=>{const t=`${dato(x.dag)}: ${x.antall} besøk, ${x.best} kortstokker`,hb=x.antall/mB*bh,hk=x.best/mK*bh;
+    stolpe(X(i)-sb-0.5,H0-hb,hb,'b',t);stolpe(X(i)+0.5,H0-hk,hk,'k',t)});
+  el.replaceChildren(svg)}
+addEventListener('resize',()=>{clearTimeout(tegnGraf.t);tegnGraf.t=setTimeout(tegnGraf,150)});
+
 function visBesok(d){
   const h=d.hendelser||{};
   $('b-idag').textContent=d.i_dag??0;$('b-7').textContent=d.siste_7??0;$('b-30').textContent=d.siste_30??0;
   $('b-bestill').textContent=`${h['bestill-apnet']??0} / ${h['bestilling-sendt']??0}`;
   $('b-iphone').textContent=(h['app-iphone']??0)+(h['app-iphone-apne']??0);$('b-play').textContent=h['app-google-play']??0;
-  const dager=(d.dager||[]).map(x=>({...x,best:bestPerDag[x.dag]??0}));
-  const maks=Math.max(1,...dager.map(x=>Math.max(x.antall,x.best)));
-  const dato=s=>new Date(s+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'short'});
-  $('b-dager').replaceChildren(...dager.map(x=>{const g=document.createElement('div');g.title=`${dato(x.dag)}: ${x.antall} besøk, ${x.best} kortstokker`;
-    const s=document.createElement('i'),b=document.createElement('b');s.style.height=`${x.antall/maks*100}%`;b.style.height=`${x.best/maks*100}%`;g.append(s,b);return g}));
-  $('b-fra').textContent=dager.length?dato(dager[0].dag):'';$('b-til').textContent=dager.length?'I dag':'';
-  $('b-sum').textContent=`${dager.reduce((a,x)=>a+x.antall,0)} besøk og ${dager.reduce((a,x)=>a+x.best,0)} kortstokker bestilt i perioden. Høyeste søyle: ${maks}.`;
+  grafDager=(d.dager||[]).map(x=>({...x,best:bestPerDag[x.dag]??0}));tegnGraf();
   const navn={'/':'Forsiden','/vilkar/':'Vilkår','/personvern/':'Personvern'};
   $('b-sider').replaceChildren(...(d.sider||[]).map(x=>rad(navn[x.sti]||x.sti,x.antall)));
   $('b-kilder').replaceChildren(...(d.kilder||[]).map(x=>rad(x.navn,x.antall)))}

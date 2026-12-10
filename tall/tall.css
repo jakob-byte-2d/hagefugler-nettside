@@ -25,13 +25,15 @@ button.til-appen{font:inherit;font-size:13px;background:transparent;border:1px s
 .uke b{display:block;height:14px;background:var(--orange);border-radius:2px;min-width:2px}
 .uke em{font-style:normal;text-align:right;font-weight:600}
 @media (min-width:700px){.ruter{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.dager{display:flex;align-items:flex-end;gap:3px;height:120px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
-.dager>div{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;min-width:0}
-.dager i,.dager b{flex:1;border-radius:2px 2px 0 0}
-.dager i{background:var(--ink);min-height:1px}
-.dager b{background:var(--orange)}
 .forklaring{display:flex;gap:16px;font-size:13px;margin:4px 0 0}
 .forklaring span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .f-besok::before{background:var(--ink)}
 .f-best::before{background:var(--orange)}
-.akse{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:0 0 4px}
+
+.forklaring{flex-wrap:wrap;gap:4px 16px}
+.graf{margin:6px 0 14px;overflow:hidden}
+.graf svg{display:block;max-width:100%;height:auto;font:10px Arial,Helvetica,sans-serif}
+.graf .rutenett{stroke:var(--line);stroke-dasharray:2 3}
+.graf .grunn{stroke:#bac3b4}
+.graf .akse-b{fill:var(--ink)}.graf .akse-k{fill:var(--orange)}.graf .akse-x{fill:var(--muted);font-size:11px}
+.stolpe-b{fill:var(--ink)}.stolpe-k{fill:var(--orange)}
