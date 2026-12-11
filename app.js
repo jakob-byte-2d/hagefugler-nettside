@@ -130,3 +130,8 @@ addEventListener('hashchange',()=>openDetails(location.hash.slice(1)));
    trykket «Sett deg på listen». Adressen ryddes, så tilbake og ny lasting ikke åpner den igjen. */
 {const bestill=()=>{if(location.hash!=='#bestill')return;history.replaceState(null,'',location.pathname+location.search);document.querySelector('[data-order]')?.click()};
  addEventListener('hashchange',bestill);bestill()}
+
+/* «Slik ser de ut»: trykk på et fotografi åpner det stort (lenken går til den store fila, så det virker uten JavaScript også) */
+{const pv=document.querySelector('#photo-viewer'),big=document.querySelector('#photo-large');
+ document.querySelectorAll('[data-photo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();big.src=a.getAttribute('href');big.alt=a.querySelector('img').alt;showDialog(pv)}));
+ big.addEventListener('click',()=>pv.close())}

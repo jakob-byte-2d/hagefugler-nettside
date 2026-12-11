@@ -44,8 +44,8 @@
 .section-line{border:0;border-top:1px solid var(--line);margin:0 5.4%;height:0}.hero{padding-bottom:40px}.section-line+.collection{padding-top:56px}
 @media(max-width:760px){.section-line{margin:0 6%}.hero{padding-bottom:30px}.section-line+.collection{padding-top:34px}}
 /* «Slik ser de ut»: bilder av de fysiske kortene og et sitat */
-.photo-pair{display:flex;gap:12px;align-items:flex-start;margin:4px 0 0}.photo-pair img{display:block;width:100%;height:auto;min-width:0;border-radius:8px;background:#e9e4d4}.photo-wide{flex:2.048 1 0}.photo-square{flex:1 1 0}.photo-quote{margin:26px 0 4px}.photo-quote blockquote{margin:0}.photo-quote blockquote p{font:italic 400 28px/1.25 Georgia,'Times New Roman',serif;letter-spacing:-.4px;color:var(--ink);margin:0}.photo-quote figcaption{font-size:12px;color:var(--muted);margin-top:8px}
-@media(max-width:760px){.photo-pair{flex-direction:column;gap:10px}.photo-wide,.photo-square{flex:none}.photo-quote{margin-top:20px}.photo-quote blockquote p{font-size:24px}}
+.photo-pair{display:flex;gap:12px;align-items:flex-start;margin:4px 0 0}.photo{display:block;min-width:0;border-radius:8px;cursor:zoom-in}.photo:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.photo-pair img{display:block;width:100%;height:auto;min-width:0;border-radius:8px;background:#e9e4d4}.photo-row2{margin-top:12px}.photo-ovenfra{flex:1.357 1 0}.photo-vindu{flex:1.603 1 0}.photo-caption{font-size:12px;color:var(--muted);margin:10px 0 0}.photo-wide{flex:2.048 1 0}.photo-square{flex:1 1 0}.photo-quote{margin:26px 0 4px}.photo-quote blockquote{margin:0}.photo-quote blockquote p{font:italic 400 28px/1.25 Georgia,'Times New Roman',serif;letter-spacing:-.4px;color:var(--ink);margin:0}.photo-quote figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.photo-pair{flex-direction:column;gap:10px}.photo-wide,.photo-square,.photo-ovenfra,.photo-vindu{flex:none}.photo-row2{margin-top:10px}.photo-quote{margin-top:20px}.photo-quote blockquote p{font-size:24px}}
 /* Tellerradene deler kolonner, så stolpene blir like lange uansett tekst («64 bestilt · 36 igjen» / «27 av 100 bestilt») */
 .hero-progress,.done-progress{grid-template-columns:118px minmax(0,1fr) auto;column-gap:12px}
 .hero-count{grid-column:1/-1;grid-template-columns:subgrid}
@@ -63,3 +63,5 @@
 .preview-link span{padding-left:6px}
 
 .text-link+.more-sub{margin-top:34px}
+
+.photo-viewer{background:transparent;overflow:visible;max-width:96vw;max-height:94dvh;padding:0}.photo-viewer img{display:block;max-width:96vw;max-height:90dvh;width:auto;height:auto;border-radius:6px}.photo-viewer .close{top:8px;right:8px;background:#fff}
