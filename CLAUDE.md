@@ -13,7 +13,7 @@ Nettstedet **https://hagefugler.no** for kortstokken og appen Hagefugler (Jakob 
 
 - **Ikke endre `/app/` eller `/.well-known/`.** `/app/` er bygget av `build.py --play` i repoet `fuglekort` (appen har fortsatt illustrasjoner; det er riktig). Kopien her har bare to egne endringer (personvernlenkene og `cards/000a.webp`, se README).
 - **Bare ekte bilder på hjemmesiden** (fra 8. desember 2026). Ingen illustrasjoner i smakebitene, 3D-esken eller bestillingen. Bestillingen sender alltid `antall_illustrasjoner` = 0.
-- **Fotografiene av de fysiske kortene** (`assets/fysisk-*-2-*.webp`, Jakobs egne bilder fra 11. desember 2026) er ekte bilder og skal ikke endres.
+- **Fotografiene av de fysiske kortene** (`assets/fysisk-*.webp`: bord-2, hand-2, ovenfra og vindu, Jakobs egne bilder fra 11. desember 2026, og delingsbildet `assets/deling-foto.jpg`) er ekte bilder og skal ikke endres.
 - **Behold** e-posten post.fuglekort@gmail.com og pakkenavnet `no.fuglekort.hagefugler`.
 - **Tittelen** «hagefugler.no — Naturen på hånden» skal stå som den er (Jakob har valgt det).
 - **Versjonsnummer:** endrer du CSS eller JS, sett opp `?v=` der fila lastes: `style.css?v=` og `app.js?v=` i `index.html`, `hagefugler-box.js?v=` i `app.js` og `embed.html`.
@@ -33,7 +33,7 @@ Nettstedet **https://hagefugler.no** for kortstokken og appen Hagefugler (Jakob 
 ## Verktøy (`verktoy/`)
 
 - `bygg_smakebiter.py <Fuglekort-builder/ut/bgm>`: smakebitene, småbildene i `assets/thumbs/` og `assets/bildekreditering.webp` fra BoardGamesMaker-filene. Bygg Fuglekort-builder først (`python3 bygg.py --uten-pdf`). Oppdater så fotokrediteringen i `index.html` («Kilder og fotografer») hvis fotograf eller lisens er ny.
-- `lag_delingsbilde.py [chrome]`: `verktoy/deling.html` → `assets/deling.jpg` (1200 × 630).
+- `lag_delingsbilde.py [chrome]`: `verktoy/deling.html` → `assets/deling.jpg` (1200 × 630). Brukes ikke lenger: delingsbildet er nå fotografiet `assets/deling-foto.jpg` (fra 11. desember 2026).
 
 ## Andre repoer (jakob-byte-2d)
 
