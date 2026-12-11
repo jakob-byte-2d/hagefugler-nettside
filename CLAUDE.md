@@ -13,7 +13,7 @@ Nettstedet **https://hagefugler.no** for kortstokken og appen Hagefugler (Jakob 
 
 - **Ikke endre `/app/` eller `/.well-known/`.** `/app/` er bygget av `build.py --play` i repoet `fuglekort` (appen har fortsatt illustrasjoner; det er riktig). Kopien her har bare to egne endringer (personvernlenkene og `cards/000a.webp`, se README).
 - **Bare ekte bilder på hjemmesiden** (fra 8. desember 2026). Ingen illustrasjoner i smakebitene, 3D-esken eller bestillingen. Bestillingen sender alltid `antall_illustrasjoner` = 0.
-- **Fotografiene av de fysiske kortene** (`assets/fysisk-*.webp`) er ekte bilder og skal ikke endres.
+- **Fotografiene av de fysiske kortene** (`assets/fysisk-*-2-*.webp`, Jakobs egne bilder fra 11. desember 2026) er ekte bilder og skal ikke endres.
 - **Behold** e-posten post.fuglekort@gmail.com og pakkenavnet `no.fuglekort.hagefugler`.
 - **Tittelen** «hagefugler.no — Naturen på hånden» skal stå som den er (Jakob har valgt det).
 - **Versjonsnummer:** endrer du CSS eller JS, sett opp `?v=` der fila lastes: `style.css?v=` og `app.js?v=` i `index.html`, `hagefugler-box.js?v=` i `app.js` og `embed.html`.
