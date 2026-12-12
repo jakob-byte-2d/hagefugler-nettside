@@ -5,6 +5,7 @@
 // Ikke legg den ekte koden i repoet; det er offentlig.
 const HEMMELIG = 'SETT_INN_HEMMELIG_KODE';
 const PRIS = 199, FRAKT = 76, MAL = 100;
+const FORBEHOLD = 'Frakten følger Postens gjeldende pris og kan bli justert hvis Posten endrer prisen før vi sender kortene.';
 const SIDE = 'https://hagefugler.no';
 const VILKAR = SIDE + '/vilkar/';
 const KONTAKT = 'post.fuglekort@gmail.com';
@@ -48,8 +49,8 @@ function lagEpost(r) {
   const levering = !post
     ? 'Hentes i Oslo. Tid og sted avtaler vi på e-post.'
     : r.adresse
-      ? `Sendes til ${r.adresse}, ${r.postnummer} ${r.poststed}.`
-      : 'Sendes i posten. Adressen spør vi om på e-post når vi vet at det blir trykk.';
+      ? `Sendes til ${r.adresse}, ${r.postnummer} ${r.poststed}. ${FORBEHOLD}`
+      : `Sendes i posten. Adressen spør vi om på e-post når vi vet at det blir trykk. ${FORBEHOLD}`;
   const hvis = foto && teg ? 'Hvis begge versjonene blir trykket.' : 'Hvis kortene blir trykket.';
   const videre = [
     'Du betaler ingenting nå.',
