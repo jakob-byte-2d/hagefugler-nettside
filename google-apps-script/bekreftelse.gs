@@ -4,7 +4,7 @@
 // HEMMELIG må være den samme koden som står bak ?hemmelig= i webhook-adressen i Supabase.
 // Ikke legg den ekte koden i repoet; det er offentlig.
 const HEMMELIG = 'SETT_INN_HEMMELIG_KODE';
-const PRIS = 199, FRAKT = 69, MAL = 100;
+const PRIS = 199, FRAKT = 76, MAL = 100;
 const SIDE = 'https://hagefugler.no';
 const VILKAR = SIDE + '/vilkar/';
 const KONTAKT = 'post.fuglekort@gmail.com';

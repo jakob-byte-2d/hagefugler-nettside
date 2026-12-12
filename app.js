@@ -32,7 +32,7 @@ fetch('assets/cards.json').then(r=>r.json()).then(list=>{
 /* Bestillingslisten: påmeldingen lagres i Supabase (tabellen i supabase/forhandsbestillinger.sql).
    Nettsiden kan bare legge inn påmeldinger og hente tellertallene, aldri lese navn, e-post eller mobil. */
 const SUPA={url:'https://qfustbltxgbpwsntcrpd.supabase.co',key:'sb_publishable_tQmgTjIyvYtMLJRL3o2Vaw_o2sYYpYt'};
-const PRICE=199,SHIPPING=69,GOAL=100,MAX=20,SHOW_FROM=25,CONTACT='post.fuglekort@gmail.com';   // SHOW_FROM: tellerne (forsiden, dialogen og takkeskjermen) vises fra dette antallet
+const PRICE=199,SHIPPING=76,GOAL=100,MAX=20,SHOW_FROM=25,CONTACT='post.fuglekort@gmail.com';   // SHOW_FROM: tellerne (forsiden, dialogen og takkeskjermen) vises fra dette antallet
 const form=document.querySelector('#order-form'),formError=document.querySelector('#form-error'),submit=document.querySelector('#order-submit');
 const kr=n=>`${n.toLocaleString('nb-NO')} kr`;
 const decks=n=>`${n} kortstokk${n===1?'':'er'}`;
