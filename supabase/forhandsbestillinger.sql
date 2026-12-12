@@ -155,8 +155,8 @@ select
   (levering = 'post' and adresse is null) as mangler_adresse,   -- spør om adressen når det blir trykk
   antall_foto * 199 as belop_foto,
   antall_illustrasjoner * 199 as belop_illustrasjoner,
-  case when levering <> 'post' then 0 when opprettet < timestamptz '2026-12-12 15:00+01' then 69 else 76 end as frakt,
-  (antall_foto + antall_illustrasjoner) * 199 + case when levering <> 'post' then 0 when opprettet < timestamptz '2026-12-12 15:00+01' then 69 else 76 end as belop_begge,
+  case when levering <> 'post' then 0 when opprettet < timestamptz '2026-12-12 14:35+01' then 69 else 76 end as frakt,
+  (antall_foto + antall_illustrasjoner) * 199 + case when levering <> 'post' then 0 when opprettet < timestamptz '2026-12-12 14:35+01' then 69 else 76 end as belop_begge,
   status,
   epost,
   adresse,
@@ -191,7 +191,7 @@ select
   count(*) filter (where status = 'betalt')                                      as betalt,
   count(*) filter (where status = 'sendt')                                       as sendt,
   coalesce(sum((antall_foto + antall_illustrasjoner) * 199
-               + case when levering <> 'post' then 0 when opprettet < timestamptz '2026-12-12 15:00+01' then 69 else 76 end), 0)               as belop_totalt,
+               + case when levering <> 'post' then 0 when opprettet < timestamptz '2026-12-12 14:35+01' then 69 else 76 end), 0)               as belop_totalt,
   max(opprettet) at time zone 'Europe/Oslo'                                      as siste_pamelding
 from public.forhandsbestillinger
 where status <> 'trukket';
