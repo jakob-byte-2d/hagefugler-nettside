@@ -1,4 +1,4 @@
-import './hagefugler-box.js?v=10';
+import './hagefugler-box.js?v=11';
 const box=document.querySelector('hagefugler-box');
 const viewer=document.querySelector('#viewer'),order=document.querySelector('#order');
 let cards=[],current=0;

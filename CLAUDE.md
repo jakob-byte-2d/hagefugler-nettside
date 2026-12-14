@@ -8,6 +8,7 @@ Nettstedet **https://hagefugler.no** for kortstokken og appen Hagefugler (Jakob 
 - Leveres med egen gren → pull request → slå sammen («Slå sammen»). Ikke push rett til `main` uten at han ber om det.
 - Test lokalt (`python3 -m http.server` + Playwright/Chrome, mobil 390 px og PC) før push. Se etter feil i konsollen og filer som mangler.
 - Han leser på mobil: korte svar, ingen lange forklaringer.
+- Skriftstørrelse på PC: egen blokk `@media(min-width:761px)` nederst i `style.css` (fra 14. desember 2026) gjør småteksten større. Ny småtekst må også inn der.
 
 ## Faste regler
 
