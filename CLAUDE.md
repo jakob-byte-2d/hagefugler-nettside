@@ -11,6 +11,7 @@ Nettstedet **https://hagefugler.no** for kortstokken og appen Hagefugler (Jakob 
 
 ## Faste regler
 
+- **`/appen/` må alltid finnes.** Adressen hagefugler.no/appen står som QR-kode på et kort i den trykte kortstokken (fra desember 2026). Siden sender Android til Google Play, viser iPhone veiledningen for Hjem-skjermen og viser begge valgene ellers, og teller besøket i GoatCounter som `/appen`. Innholdet kan endres når appen endres, men adressen må stå.
 - **Ikke endre `/app/` eller `/.well-known/`.** `/app/` er bygget av `build.py --play` i repoet `fuglekort` (appen har fortsatt illustrasjoner; det er riktig). Kopien her har bare to egne endringer (personvernlenkene og `cards/000a.webp`, se README).
 - **Bare ekte bilder på hjemmesiden** (fra 8. desember 2026). Ingen illustrasjoner i smakebitene, 3D-esken eller bestillingen. Bestillingen sender alltid `antall_illustrasjoner` = 0.
 - **Fotografiene av de fysiske kortene** (`assets/fysisk-*.webp`: bord-2, hand-2, ovenfra og vindu, Jakobs egne bilder fra 11. desember 2026, og delingsbildet `assets/deling-foto.jpg`) er ekte bilder og skal ikke endres.
