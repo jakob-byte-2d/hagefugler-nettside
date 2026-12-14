@@ -1,0 +1,30 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f6f3e9"><title>Appen Hagefugler</title><link rel="canonical" href="https://hagefugler.no/appen/"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=21"><style>
+/* hagefugler.no/appen: adressen på QR-kortet i den trykte kortstokken. Må alltid finnes. Endre innholdet her når appen endres. */
+.appen{max-width:480px;margin:0 auto;padding:22px 6% 50px}.appen .header{margin:0;height:auto;border:0;padding-bottom:22px}
+.appen h1{font-size:clamp(36px,10vw,48px);letter-spacing:-1.4px;margin:0 0 14px}.appen h1 em{display:inline}
+.appen .guide-intro{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 22px}
+.appen .app-buttons-row{justify-content:flex-start;margin-top:8px}.appen .liten{font-size:12px;color:var(--muted);margin:26px 0 0}
+</style></head><body><main class="appen">
+<header class="header"><a class="wordmark" href="/">hagefugler<span class="brand-dot">.no</span></a></header>
+<p class="eyebrow">APPEN HAGEFUGLER</p>
+<section id="android" hidden><h1>Åpner <em>Google Play</em> …</h1><p class="guide-intro">Skjer det ikke noe, trykker du her:</p><div class="app-buttons-row"><a class="play-badge" href="https://play.google.com/store/apps/details?id=no.fuglekort.hagefugler"><img src="/assets/google-play-nb-NO.svg" alt="Last ned på Google Play" width="162" height="48"></a></div></section>
+<section id="iphone" hidden><h1>Hagefugler på <em>hjemskjermen.</em></h1><p class="guide-intro">Slik får du appen som et eget ikon på iPhone.</p><ol class="guide-steps" data-for="ios"><li><span class="step-n">1</span><p>Trykk <b>Åpne appen</b> nederst. Appen åpnes i Safari.</p></li><li><span class="step-n">2</span><p>Trykk <span class="ui-icon" role="img" aria-label="tre prikker"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></span> ved adressefeltet, og så <span class="ui-icon" role="img" aria-label="Del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3.5M8 7.5l4-4 4 4"/><path d="M8 10.5H6.5v10h11v-10H16"/></svg></span> <b>Del</b>. Ser du <span class="ui-icon" role="img" aria-label="Del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3.5M8 7.5l4-4 4 4"/><path d="M8 10.5H6.5v10h11v-10H16"/></svg></span> nederst på skjermen, trykker du rett på den.</p></li><li><span class="step-n">3</span><p>Bla ned og trykk <span class="ui-icon" role="img" aria-label="pluss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span> <b>Legg til på Hjem-skjerm</b>, og så <b>Legg til</b>.</p></li></ol><a class="button dark wide" href="/app/" id="apne" data-goatcounter-click="app-iphone-apne">Åpne appen <span>↗</span></a></section>
+<section id="alle"><h1>Hent <em>appen.</em></h1><p class="guide-intro">Appen Hagefugler finnes for Android og iPhone. Den er gratis.</p><div class="app-buttons-row"><a class="play-badge" href="https://play.google.com/store/apps/details?id=no.fuglekort.hagefugler"><img src="/assets/google-play-nb-NO.svg" alt="Last ned på Google Play" width="162" height="48"></a><a class="app-btn" href="/app/">For iPhone <span aria-hidden="true">↗</span></a></div></section>
+<p class="liten"><a href="/">Til hagefugler.no</a></p>
+</main>
+<script>
+/* Teller besøket i GoatCounter som /appen (så Jakob ser hvor mange som skanner QR-kortet), og sender Android rett til Google Play. */
+(function(){
+ var ua=navigator.userAgent,PLAY='https://play.google.com/store/apps/details?id=no.fuglekort.hagefugler';
+ var android=/Android/i.test(ua),iphone=/iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||/iPad/.test(ua);
+ var vis=android?'android':iphone?'iphone':'alle';
+ ['android','iphone','alle'].forEach(function(id){document.getElementById(id).hidden=id!==vis});
+ var talt=false,t0=Date.now();
+ function tell(){if(talt)return true;if(window.goatcounter&&window.goatcounter.count){talt=true;window.goatcounter.count({path:'/appen',title:'Appen (QR-kortet)'});return true}return false}
+ (function vent(){
+  if(tell()||Date.now()-t0>1500){if(android)setTimeout(function(){location.replace(PLAY)},talt?250:0);return}
+  setTimeout(vent,50)})();
+})();
+</script>
+<script data-goatcounter="https://jmyosl.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
+</body></html>
