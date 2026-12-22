@@ -6,7 +6,9 @@ Bygg Fuglekort-builder først (python3 bygg.py --uten-pdf), så ut/bgm/ har de f
 BoardGamesMaker-filene (822 × 1122 px). Skriptet lager, for hvert kort i assets/cards.json:
   - assets/<nr>_<Navn>-photos.webp  (751 × 1051: BGM-fila beskåret 35 px på hver side, kvalitet 90)
   - assets/thumbs/<nr>_<Navn>-photos.webp  (180 × 252, kvalitet 82)
-og assets/bildekreditering.webp fra 000c_Bildekreditering.png (uendret størrelse, kvalitet 92).
+og assets/bildekreditering.webp fra 000?_Bildekreditering.png (uendret størrelse, kvalitet 92).
+Kreditten finnes etter navn, ikke nummer: forklaringskortene har byttet nummer før
+(fra desember 2026 er den 000b, og 000c er QR-kortet til appen).
 
 Etterpå: oppdater fotokrediteringen under «Kilder og fotografer» i index.html hvis fotografen
 eller lisensen er ny (se bilder_foto_ny/kreditering.csv i Fuglekort-builder).
@@ -32,5 +34,8 @@ for k in kort:
     smakebit.resize((180, 252), Image.LANCZOS).save(ROT / 'assets/thumbs' / pathlib.Path(sti).name, 'WEBP', quality=82, method=6)
     print('ok', sti)
 
-Image.open(BGM / '000c_Bildekreditering.png').convert('RGB').save(ROT / 'assets/bildekreditering.webp', 'WEBP', quality=92, method=6)
-print('ok assets/bildekreditering.webp')
+kreditt = sorted(BGM.glob('000*_Bildekreditering.png'))
+if len(kreditt) != 1:
+    sys.exit(f'Fant {len(kreditt)} filer som heter 000*_Bildekreditering.png i {BGM}, ventet 1')
+Image.open(kreditt[0]).convert('RGB').save(ROT / 'assets/bildekreditering.webp', 'WEBP', quality=92, method=6)
+print('ok assets/bildekreditering.webp fra', kreditt[0].name)
