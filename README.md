@@ -40,7 +40,7 @@ DNS for hagefugler.no hos registraren: A-poster for `@` til 185.199.108.153, 185
 
 ## Smakebitene og bildene
 
-- `assets/001_Kjottmeis-photos.webp` m.fl. (751 × 1051) er BoardGamesMaker-filene fra Fuglekort-builder (`ut/bgm/*.png`, 822 × 1122) beskåret 35 px på hver side. Småbildene i `assets/thumbs/` er de samme skalert til 180 × 252. `assets/bildekreditering.webp` er `ut/bgm/000c_Bildekreditering.png` uendret.
+- `assets/001_Kjottmeis-photos.webp` m.fl. (751 × 1051) er BoardGamesMaker-filene fra Fuglekort-builder (`ut/bgm/*.png`, 822 × 1122) beskåret 35 px på hver side. Småbildene i `assets/thumbs/` er de samme skalert til 180 × 252. `assets/bildekreditering.webp` er `ut/bgm/000?_Bildekreditering.png` uendret (skriptet finner den etter navn; fra desember 2026 er den 000b).
 - Sist bygget fra Fuglekort-builder 5b83249 (8. desember 2026). Kommer det nye foto til 001–004 eller 006, bygg dem på nytt og oppdater fotokrediteringen under «Kilder og fotografer» i `index.html`.
 - Hjemmesiden viser bare ekte bilder. Illustrasjonene er fjernet fra hjemmesiden (ikke fra appen i `/app/`).
 
